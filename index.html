@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi Valentín?</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="shortcut icon"  src="https://www.clipartmax.com/png/middle/65-658876_owl-buho-clipart.png" type="image/x-icon">
+</head>
+<body>
+    <div class="container">
+        <h1>¿Quieres ser mi Valentín?</h1>
+        <div class="buttons">
+            <button class="yes-button" onclick="handleYesClick()">Yes</button>
+            <button class="no-button" onclick="handleNoClick()">No</button>
+        </div>
+        <div class="gif_container">
+            <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHM0dnVvdGtqNjM3cGt2bmtranJyNHM4dTVzZm9pM2h5MGp1dmxlOCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/XDdsJoGvQ8Z42M8s1h/giphy.gif" alt="Cute GIF">
+        </div>
+    </div>
+
+    <audio id="musica1" loop preload="auto">
+        <source src="https://files.catbox.moe/r1yvwe.mp3" type="audio/mpeg">
+        Tu navegador no soporta audio.
+    </audio>
+
+    <script src="script.js"></script>
+
+    <script>
+        // Función mejorada
+        function PlayAudio() {
+            var audio = document.getElementById("musica1");
+            
+            // Intentar reproducir
+            audio.volume = 0.25; 
+            audio.play().then(() => {
+                console.log("¡Música sonando!");
+                // Limpiar eventos para que no se repita el play
+                window.removeEventListener('click', PlayAudio);
+                window.removeEventListener('touchstart', PlayAudio);
+            }).catch(error => {
+                console.log("El navegador bloqueó el audio: ", error);
+            });
+        }
+        
+
+        // Activadores: Chrome necesita un toque real del usuario
+        window.addEventListener('click', PlayAudio);
+        window.addEventListener('touchstart', PlayAudio);
+    </script>
+</body>
+</html>
